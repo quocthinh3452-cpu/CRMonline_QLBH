@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Tài Liệu</title>
+    <style>
+        /* Tông màu nền tổng thể */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff; 
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(93, 173, 226, 0.15);
+        }
+        
+        /* Tiêu đề */
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #5DADE2; 
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        /* Thanh công cụ */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        .search-box input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #AED6F1;
+            border-radius: 4px;
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: #5DADE2;
+            box-shadow: 0 0 5px rgba(93, 173, 226, 0.5);
+        }
+        
+        /* Định dạng nút chung */
+        .btn {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        /* Các nút trên thanh công cụ */
+        .btn-search { background-color: #7FB3D5; }
+        .btn-search:hover { background-color: #5499C7; }
+        .btn-add { background-color: #5DADE2; font-weight: bold; }
+        .btn-add:hover { background-color: #3498DB; }
+
+        /* Bảng dữ liệu */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+        th, td {
+            border: 1px solid #EBF5FB;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #EBF5FB; 
+            color: #2874A6; 
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #FAFCFF;
+        }
+        tr:hover {
+            background-color: #EAF2F8;
+        }
+
+        /* Định dạng badge trạng thái */
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            text-align: center;
+        }
+        .status-active { background-color: #D4EFDF; color: #196F3D; } /* Hiệu lực - Xanh lá */
+        .status-expired { background-color: #FADBD8; color: #943126; } /* Hết hạn - Đỏ */
+        .status-draft { background-color: #FCF3CF; color: #9A7D0A; } /* Bản nháp - Vàng */
+
+        /* Nút thao tác trong bảng */
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-action {
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+        .btn-view { background-color: #3498DB; } 
+        .btn-view:hover { background-color: #2980B9; }
+        
+        .btn-edit { background-color: #F39C12; } 
+        .btn-edit:hover { background-color: #D68910; }
+        
+        .btn-delete { background-color: #E74C3C; } 
+        .btn-delete:hover { background-color: #C0392B; }
+        
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Quản Lý Tài Liệu</h2>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm theo tên tài liệu, loại...">
+            <button class="btn btn-search">Tìm kiếm</button>
+        </div>
+        <button class="btn btn-add">+ Thêm Tài Liệu Mới</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên Tài Liệu</th>
+                <th>Loại Tài Liệu</th>
+                <th>Phiên Bản</th>
+                <th>Ngày Phát Hành</th>
+                <th>Tình Trạng</th>
+                <th style="width: 200px;">Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Quy trình tuyển dụng nhân sự</strong><br><small style="color: gray;">File: QT_TuyenDung_v1.pdf</small></td>
+                <td>Quy trình</td>
+                <td>v1.0</td>
+                <td>15/01/2026</td>
+                <td><span class="status status-active">Đang hiệu lực</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-action btn-view">Xem</button>
+                        <button class="btn btn-action btn-edit">Sửa</button>
+                        <button class="btn btn-action btn-delete">Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Hướng dẫn sử dụng phần mềm kế toán</strong><br><small style="color: gray;">File: HDSD_KeToan_v2.docx</small></td>
+                <td>Hướng dẫn</td>
+                <td>v2.1</td>
+                <td>01/03/2025</td>
+                <td><span class="status status-expired">Đã hết hạn</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-action btn-view">Xem</button>
+                        <button class="btn btn-action btn-edit">Sửa</button>
+                        <button class="btn btn-action btn-delete">Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Biểu mẫu đánh giá hiệu suất (KPI)</strong><br><small style="color: gray;">File: BM_KPI_2026.xlsx</small></td>
+                <td>Biểu mẫu</td>
+                <td>v1.0</td>
+                <td>--/--/----</td>
+                <td><span class="status status-draft">Đang soạn thảo</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-action btn-view">Xem</button>
+                        <button class="btn btn-action btn-edit">Sửa</button>
+                        <button class="btn btn-action btn-delete">Xóa</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

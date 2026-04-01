@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Sản Phẩm - Theme Xanh Dương Nhẹ</title>
+    <style>
+        /* Tông màu nền xanh dương cực nhạt (AliceBlue) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; 
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(93, 173, 226, 0.15); /* Đổ bóng có ánh xanh */
+        }
+        /* Tiêu đề với viền dưới màu xanh dương nhẹ */
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #5DADE2; 
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        /* Thanh công cụ: Tìm kiếm và Thêm mới */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        .search-box input {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #AED6F1; /* Viền input xanh nhạt */
+            border-radius: 4px;
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: #5DADE2;
+            box-shadow: 0 0 5px rgba(93, 173, 226, 0.5);
+        }
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            transition: background-color 0.3s ease; /* Hiệu ứng chuyển màu mượt mà */
+        }
+        .btn-search { 
+            background-color: #7FB3D5; /* Xanh xám nhạt */
+        }
+        .btn-search:hover { 
+            background-color: #5499C7; 
+        }
+        
+        /* Nút thêm mới màu xanh dương nhẹ chủ đạo */
+        .btn-add { 
+            background-color: #5DADE2; 
+            font-weight: bold; 
+        }
+        .btn-add:hover { 
+            background-color: #3498DB; /* Đậm hơn khi di chuột */
+        }
+
+        /* Bảng dữ liệu */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #EBF5FB;
+            padding: 12px;
+            text-align: left;
+        }
+        /* Tiêu đề bảng màu xanh dương rất nhạt */
+        th {
+            background-color: #EBF5FB; 
+            color: #2874A6; /* Chữ màu xanh đậm để dễ đọc */
+        }
+        tr:nth-child(even) {
+            background-color: #FAFCFF; /* Dòng chẵn hơi xanh nhẹ */
+        }
+        tr:hover {
+            background-color: #EAF2F8; /* Đổi màu khi di chuột qua dòng */
+        }
+        .product-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #AED6F1;
+        }
+
+        /* Nút thao tác (Giữ nguyên các màu ngữ nghĩa hoặc tinh chỉnh nhẹ cho tone-sur-tone) */
+        .action-btns {
+            display: flex;
+            gap: 5px;
+        }
+        .btn-view { background-color: #3498DB; } /* Xanh dương */
+        .btn-view:hover { background-color: #2980B9; }
+        
+        .btn-edit { background-color: #F39C12; } /* Cam */
+        .btn-edit:hover { background-color: #D68910; }
+        
+        .btn-delete { background-color: #E74C3C; } /* Đỏ */
+        .btn-delete:hover { background-color: #C0392B; }
+        
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Quản Lý Sản Phẩm</h2>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm theo tên, mã SP...">
+            <button class="btn btn-search">Tìm kiếm</button>
+        </div>
+        <button class="btn btn-add">+ Thêm Sản Phẩm Mới</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Mã SP</th>
+                <th>Hình Ảnh</th>
+                <th>Tên Sản Phẩm</th>
+                <th>Danh Mục</th>
+                <th>Giá Bán (VNĐ)</th>
+                <th style="width: 200px;">Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SP001</td>
+                <td><img src="https://via.placeholder.com/50/5DADE2/FFFFFF?text=IMG" alt="Sản phẩm 1" class="product-img"></td>
+                <td>Điện thoại iPhone 15 Pro Max</td>
+                <td>Thiết bị điện tử</td>
+                <td>29.990.000</td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-view">Xem</button>
+                        <button class="btn btn-edit">Sửa</button>
+                        <button class="btn btn-delete">Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>SP002</td>
+                <td><img src="https://via.placeholder.com/50/5DADE2/FFFFFF?text=IMG" alt="Sản phẩm 2" class="product-img"></td>
+                <td>Áo thun nam cổ tròn</td>
+                <td>Thời trang</td>
+                <td>150.000</td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-view">Xem</button>
+                        <button class="btn btn-edit">Sửa</button>
+                        <button class="btn btn-delete">Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>SP003</td>
+                <td><img src="https://via.placeholder.com/50/5DADE2/FFFFFF?text=IMG" alt="Sản phẩm 3" class="product-img"></td>
+                <td>Máy xay sinh tố Philips</td>
+                <td>Đồ gia dụng</td>
+                <td>1.200.000</td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-view">Xem</button>
+                        <button class="btn btn-edit">Sửa</button>
+                        <button class="btn btn-delete">Xóa</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
