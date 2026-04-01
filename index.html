@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Pro - Quản lý KHTN Chuyên Sâu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= Reset & Layout cơ bản ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #f1f5f9; color: #0f172a; display: flex; height: 100vh; overflow: hidden; }
+
+        /* ================= Sidebar ================= */
+        .sidebar { width: 260px; background-color: #0f172a; color: #fff; display: flex; flex-direction: column; padding: 24px 0; flex-shrink: 0; }
+        .logo-container { display: flex; align-items: center; padding: 0 24px; margin-bottom: 32px; }
+        .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #3b82f6, #2dd4bf); border-radius: 8px; margin-right: 12px; }
+        .logo-text { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+        .menu-list { list-style: none; }
+        .menu-item { padding: 14px 24px; margin: 4px 12px; border-radius: 8px; cursor: pointer; color: #94a3b8; font-size: 14px; font-weight: 500; transition: 0.2s; }
+        .menu-item:hover { background-color: rgba(255,255,255,0.05); color: #fff; }
+        .menu-item.active { background-color: #1e293b; color: #38bdf8; font-weight: 600; border-left: 4px solid #38bdf8; padding-left: 20px; }
+
+        /* ================= Main Content ================= */
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .header { height: 72px; background-color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 10; }
+        .page-title { font-size: 20px; font-weight: 700; color: #1e293b; }
+        .btn-primary { background-color: #3b82f6; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 14px;}
+        .btn-primary:hover { background-color: #2563eb; }
+
+        .content { padding: 24px 32px; }
+
+        /* ================= Bộ lọc nâng cao (Advanced Filter) ================= */
+        .filter-section { background-color: #fff; padding: 20px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .filter-title { font-size: 14px; font-weight: 600; color: #475569; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;}
+        .filter-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; gap: 16px; align-items: end; }
+        
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 12px; font-weight: 600; color: #64748b; }
+        .form-control { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; color: #0f172a; outline: none; background-color: #f8fafc;}
+        .form-control:focus { border-color: #3b82f6; background-color: #fff;}
+        .btn-search { background-color: #0f172a; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; height: 40px;}
+
+        /* ================= Bảng Dữ Liệu (Data Table) ================= */
+        .table-card { background-color: #fff; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        th { background-color: #f8fafc; font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        /* Cấu trúc Text trong ô */
+        .text-bold { font-weight: 600; font-size: 14px; color: #0f172a; margin-bottom: 4px; }
+        .text-sm { font-size: 13px; color: #64748b; margin-bottom: 4px; line-height: 1.4; }
+        .text-link { color: #3b82f6; text-decoration: none; }
+        .text-link:hover { text-decoration: underline; }
+        .company-name { font-size: 12px; color: #475569; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px;}
+
+        /* Tương tác (Hoạt động) */
+        .activity-badges { display: flex; gap: 8px; margin-top: 4px; }
+        .act-badge { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background-color: #f8fafc; border: 1px solid #e2e8f0; }
+        .act-call { color: #0284c7; } /* Xanh dương */
+        .act-email { color: #ea580c; } /* Cam */
+        .act-meet { color: #16a34a; } /* Xanh lá */
+
+        /* Trạng thái Khách hàng */
+        .status { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; white-space: nowrap;}
+        .st-new { background-color: #e0f2fe; color: #0369a1; } /* Mới */
+        .st-contacting { background-color: #fef08a; color: #854d0e; } /* Đang liên hệ */
+        .st-converted { background-color: #dcfce3; color: #166534; } /* Đã chuyển đổi / Phát sinh GD */
+        .st-stopped { background-color: #fee2e2; color: #991b1b; } /* Ngừng chăm sóc */
+
+        /* Hành động */
+        .btn-outline { border: 1px solid #cbd5e1; background: #fff; color: #475569; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s;}
+        .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; color: #0f172a; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <div class="logo-text">CRM System</div>
+        </div>
+        <ul class="menu-list">
+            <li class="menu-item">📊 Dashboard</li>
+            <li class="menu-item active">👥 Quản lý KHTN (Leads)</li>
+            <li class="menu-item">🤝 Khách hàng (Customers)</li>
+            <li class="menu-item">📦 Sản phẩm / Dịch vụ</li>
+            <li class="menu-item">📈 Báo cáo Doanh thu</li>
+            <li class="menu-item">⚙️ Cài đặt</li>
+        </ul>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="header">
+            <h1 class="page-title">Danh sách Khách hàng tiềm năng</h1>
+            <button class="btn-primary">+ Thêm mới KHTN</button>
+        </header>
+
+        <div class="content">
+            <div class="filter-section">
+                <div class="filter-title">🔍 Tìm kiếm & Lọc dữ liệu</div>
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label>Từ khóa (Tên, SĐT, Email)</label>
+                        <input type="text" class="form-control" placeholder="Nhập thông tin cần tìm...">
+                    </div>
+                    <div class="form-group">
+                        <label>Tình trạng</label>
+                        <select class="form-control">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="moi">Mới</option>
+                            <option value="dang-lien-he">Đang liên hệ</option>
+                            <option value="da-chuyen-doi">Đã chuyển đổi/Có GD</option>
+                            <option value="ngung">Ngừng chăm sóc</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tỉnh/Thành phố</label>
+                        <select class="form-control">
+                            <option value="">Tất cả</option>
+                            <option value="hcm">Hồ Chí Minh</option>
+                            <option value="hn">Hà Nội</option>
+                            <option value="dn">Đà Nẵng</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nguồn khách</label>
+                        <select class="form-control">
+                            <option value="">Tất cả nguồn</option>
+                            <option value="fb">Facebook Ads</option>
+                            <option value="gg">Google Search</option>
+                            <option value="ref">Giới thiệu (Referral)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nhóm bán hàng</label>
+                        <select class="form-control">
+                            <option value="">Tất cả team</option>
+                            <option value="t1">Team Alpha</option>
+                            <option value="t2">Team Beta</option>
+                        </select>
+                    </div>
+                    <button class="btn-search">Lọc dữ liệu</button>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="25%">LIÊN HỆ & CÔNG TY</th>
+                            <th width="20%">NHU CẦU & NGUỒN</th>
+                            <th width="25%">LỊCH SỬ TƯƠNG TÁC</th>
+                            <th width="15%">TÌNH TRẠNG</th>
+                            <th width="15%">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="text-bold">Nguyễn Văn Hoàng</div>
+                                <div class="text-sm">📞 0901 234 567</div>
+                                <div class="text-sm">✉️ <a href="#" class="text-link">hoang.nv@vinacorp.vn</a></div>
+                                <div class="company-name">🏢 Công ty CP VinaCorp</div>
+                            </td>
+                            <td>
+                                <div class="text-bold">Phần mềm CRM ERP</div>
+                                <div class="text-sm">DS Dự kiến: <strong>50,000,000đ</strong></div>
+                                <div class="text-sm">Nguồn: Facebook Ads</div>
+                            </td>
+                            <td>
+                                <div class="text-sm">Chưa có tương tác nào</div>
+                                <div class="activity-badges">
+                                    <span class="act-badge act-call">📞 0</span>
+                                    <span class="act-badge act-email">✉️ 0</span>
+                                    <span class="act-badge act-meet">🤝 0</span>
+                                </div>
+                            </td>
+                            <td><span class="status st-new">Mới</span></td>
+                            <td>
+                                <button class="btn-outline">Chi tiết</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="text-bold">Trần Lê Bích Phương</div>
+                                <div class="text-sm">📞 0988 765 432</div>
+                                <div class="text-sm">✉️ <a href="#" class="text-link">phuong.tran@gmail.com</a></div>
+                                <div class="company-name">👤 Khách hàng cá nhân</div>
+                            </td>
+                            <td>
+                                <div class="text-bold">Dịch vụ Tư vấn Thuế</div>
+                                <div class="text-sm">DS Dự kiến: <strong>15,000,000đ</strong></div>
+                                <div class="text-sm">Nguồn: Google Search</div>
+                            </td>
+                            <td>
+                                <div class="text-sm">Cập nhật: 2 giờ trước</div>
+                                <div class="activity-badges">
+                                    <span class="act-badge act-call">📞 4</span>
+                                    <span class="act-badge act-email">✉️ 2</span>
+                                    <span class="act-badge act-meet">🤝 1</span>
+                                </div>
+                            </td>
+                            <td><span class="status st-contacting">Đang liên hệ</span></td>
+                            <td>
+                                <button class="btn-outline">Chi tiết</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="text-bold">Lê Hoàng Nam</div>
+                                <div class="text-sm">📞 0912 345 678</div>
+                                <div class="text-sm">✉️ <a href="#" class="text-link">nam.le@techsolution.com</a></div>
+                                <div class="company-name">🏢 Tech Solution Co., Ltd</div>
+                            </td>
+                            <td>
+                                <div class="text-bold">Hệ thống Máy chủ Server</div>
+                                <div class="text-sm">DS Dự kiến: <strong>120,000,000đ</strong></div>
+                                <div class="text-sm">Nguồn: Giới thiệu</div>
+                            </td>
+                            <td>
+                                <div class="text-sm">Cập nhật: Hôm qua</div>
+                                <div class="activity-badges">
+                                    <span class="act-badge act-call">📞 8</span>
+                                    <span class="act-badge act-email">✉️ 5</span>
+                                    <span class="act-badge act-meet">🤝 3</span>
+                                </div>
+                            </td>
+                            <td><span class="status st-converted">Phát sinh giao dịch</span></td>
+                            <td>
+                                <button class="btn-outline">Chi tiết</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="text-bold">Đặng Thu Thảo</div>
+                                <div class="text-sm">📞 0933 111 222</div>
+                                <div class="text-sm">✉️ <a href="#" class="text-link">thuthao99@yahoo.com</a></div>
+                                <div class="company-name">👤 Khách hàng cá nhân</div>
+                            </td>
+                            <td>
+                                <div class="text-bold">Dịch vụ Thiết kế Web</div>
+                                <div class="text-sm">DS Dự kiến: <strong>8,000,000đ</strong></div>
+                                <div class="text-sm">Nguồn: Zalo Ads</div>
+                            </td>
+                            <td>
+                                <div class="text-sm">Lý do: Không đủ ngân sách</div>
+                                <div class="activity-badges">
+                                    <span class="act-badge act-call">📞 2</span>
+                                    <span class="act-badge act-email">✉️ 1</span>
+                                    <span class="act-badge act-meet">🤝 0</span>
+                                </div>
+                            </td>
+                            <td><span class="status st-stopped">Ngừng chăm sóc</span></td>
+                            <td>
+                                <button class="btn-outline">Chi tiết</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
